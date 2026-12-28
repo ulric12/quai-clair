@@ -1,10 +1,10 @@
 # Méthode et preuves / Feuille de contrôle nº 01
 
-**Question.** Les mêmes identifiants d’équipement se retrouvent-ils dans les versions archivées de l’état horaire de SNCF Gares & Connexions et dans les historiques quotidiens de Train Nomade ? L’unité est l’UUID d’équipement. Le numéro porté dans son libellé, l’UUID de gare et le code ferroviaire UIC sont trois autres choses.
+**Question.** Les mêmes identifiants d’équipement se retrouvent-ils dans les versions archivées de l’état horaire de SNCF Gares & Connexions et dans les historiques quotidiens de Train Nomade ? Pour suivre un ascenseur d’un fichier à l’autre, on compare son identifiant unique (UUID). À ne pas confondre avec son numéro local (3088), l’identifiant de sa gare ou le code ferroviaire de la gare (UIC).
 
-## 1. Un exemple à contredire
+## 1. Vérifier le cas du 3088
 
-Le 27 décembre 2026 à 12 h 11 UTC, rechercher `b059d023-ffea-4458-b909-289119e0c349` dans le [JSON horaire](https://transport-data-gouv-fr-resource-history-prod.cellar-c2.services.clever-cloud.com/83655/83655.20261227.121133.161608.json) et dans le [CSV quotidien](https://api.trainnomade.fr/donnees/v1/ascenseurs/2026-12-27.csv). Ce sont les entrées `d1` et `d2` de [cas.json](donnees/cas.json). Les liens publics peuvent évoluer. Les versions utilisées sont dans la distribution complète.
+Le 27 décembre 2026 à 12 h 11 UTC, rechercher `b059d023-ffea-4458-b909-289119e0c349` dans le [fichier SNCF A, au format JSON](https://transport-data-gouv-fr-resource-history-prod.cellar-c2.services.clever-cloud.com/83655/83655.20261227.121133.161608.json) et dans le [fichier quotidien B de Train Nomade, au format CSV](https://api.trainnomade.fr/donnees/v1/ascenseurs/2026-12-27.csv). Ce sont les entrées `d1` et `d2` de [cas.json](donnees/cas.json). Les liens publics peuvent évoluer. Les versions utilisées sont dans la distribution complète.
 
 Dans A, le libellé contient « ASC.PMR 3088 Voie 2 » et l’état vaut « KO ». Dans B, aucun enregistrement pour cet UUID. B compte 3 047 lignes d’événements pour 2 578 UUID contre 2 583 UUID dans A. Cinq UUID propres à A, aucun propre à B. Le JSON quotidien produit le même ensemble que le CSV. Cette comparaison ponctuelle ne remplace pas l’analyse de la journée entière.
 
@@ -12,15 +12,15 @@ Dans A, le libellé contient « ASC.PMR 3088 Voie 2 » et l’état vaut « KO �
 
 - [Catalogue conservé](donnees/catalogue.json.gz) le 28 décembre 2026 à 12 h 09 UTC, [origine et empreinte](donnees/catalogue.source.json). 35 dates du 22 novembre au 27 décembre inclus. Aucune entrée le 6 décembre : aucune comparaison ce jour-là. Cela n’établit pas à soi seul pourquoi la date manque.
 - Journée civile de Paris, UTC+1 durant la période. Extraits SNCF archivés : 85 CSV de la ressource 83654 jusqu’au 14 décembre inclus et 50 JSON de la 83655 à partir du 15. 31 jours avec quatre extraits, trois avec trois, un avec deux. « Horaire » décrit la source et non la fréquence de l’archive. Annexes : [205 entrées datées](docs/preuves/sources.csv), dont 35 annuaires et 35 fichiers quotidiens.
-- Pour chaque date d, A(d) est l’union des UUID présents dans les extraits SNCF de ce jour. B(d) est l’ensemble des clés de `debut.equipements` et des UUID désignés par `changements[*][1]` dans le JSON du jour, sorties comprises. Chercher **A sauf B**, puis **B sauf A**. Le décompte des lignes ou la seule différence des totaux ne suffit pas.
-- Les UUID de A(d) varient en nombre de 2 550 à 2 583. Les cinq de [la liste complète](docs/preuves/anciens_liens.csv) constituent A sauf B chaque jour ; B sauf A est vide. En outre, chaque extrait SNCF contient les cinq. Seuls 23 fichiers quotidiens déclarent 24 relevés. Une apparente concordance des listes ne garantit pas la capture d’un événement entre deux lectures.
+- Pour chaque date d, A(d) est l’union des UUID présents dans les extraits SNCF de ce jour. B(d) est l’ensemble des clés de `debut.equipements` et des UUID désignés par `changements[*][1]` dans le JSON du jour, sorties comprises. Chercher les identifiants présents **dans A seulement** (A sauf B), puis **dans B seulement** (B sauf A). Le décompte des lignes ou la seule différence des totaux ne suffit pas.
+- Selon la journée, A(d) contient de 2 550 à 2 583 identifiants. Les cinq de [la liste complète](docs/preuves/anciens_liens.csv) constituent A sauf B chaque jour ; B sauf A est vide. En outre, chaque extrait SNCF contient les cinq. Seuls 23 fichiers quotidiens déclarent 24 relevés. Une apparente concordance des listes ne garantit pas la capture d’un événement entre deux lectures.
 - Il s’agit d’une étude rétrospective. Trois journées (15, 24 et 27 décembre) et les cinq appareils étaient connus ; la confrontation a été étendue aux 32 autres contenus quotidiens. Les tailles de fichiers publiées étaient connues. Pas de préenregistrement externe, de test sur une nouvelle période ou d’observation en gare.
 
 ## 3. La règle documentée et son contrôle
 
-### Ce que dit le réutilisateur
+### La règle de Train Nomade
 
-La [rubrique « Limites » de Train Nomade](https://trainnomade.fr/donnees/ascenseurs-gares/), vérifiée le 28 décembre 2026, explicite le périmètre et reprend le cas des 5 sur 2 583 à 12 h 11 UTC. Il faut qu’un équipement puisse être relié à une gare de l’annuaire SNCF porteuse d’un code UIC. Si le lien manque toute la journée, l’équipement n’a aucune ligne ce jour-là. Une entrée ou une sortie en cours de journée peut en revanche laisser une transition depuis ou vers `ABSENT`. Une identification ultérieure ne réécrit pas les journées antérieures.
+La [rubrique « Limites » de Train Nomade](https://trainnomade.fr/donnees/ascenseurs-gares/), vérifiée le 28 décembre 2026, explique pourquoi 5 des 2 583 équipements du fichier du 27 décembre à 12 h 11 UTC sont exclus. Train Nomade ne retient un équipement que si sa gare figure dans l’annuaire SNCF avec un code UIC. Si le lien manque toute la journée, l’équipement n’a aucune ligne ce jour-là. Une entrée ou une sortie en cours de journée peut en revanche laisser une transition depuis ou vers `ABSENT`. Une identification ultérieure ne réécrit pas les journées antérieures.
 
 C’est cette source publique qui établit la règle. La comparaison brute, à elle seule, ne permettait pas de l’inférer avec certitude. La documentation ne résout pas la question de la clé de gare à employer aujourd’hui dans le référentiel SNCF.
 
@@ -40,9 +40,9 @@ C’est cette source publique qui établit la règle. La comparaison brute, à e
 
 Les cinq UUID écartés chaque jour sont associés à **trois clés non retrouvées** dans les annuaires retenus. Aucun équipement n’a été écarté pour une gare trouvée mais sans code. Cette seconde branche de la règle n’est donc testée que sur des [exemples fictifs](test_perimetre.py). Aucun équipement n’est alternativement retenu et écarté par le filtre dans les extraits d’un même jour. Les cinq appareils ne sont pas codés en dur dans le filtrage : la confrontation avec leurs identifiants intervient après le calcul.
 
-Les [39 mouvements](docs/preuves/mouvements.csv) se répartissent en 36 entrées et 3 sorties sur 9 dates. Chacun concerne un UUID différent. Les listes de variations concordent à l’échelle de la journée. Il ne faut pas attribuer pour autant ces 39 mouvements à des modifications d’annuaire : une entrée ou une sortie de l’export lui-même laisse aussi une trace.
+Les [39 mouvements](docs/preuves/mouvements.csv) se répartissent en 36 entrées et 3 sorties sur 9 dates. Chacun concerne un UUID différent. Par exemple, le 3 décembre à 15 h 30 UTC, l’identifiant `4a2e4224-93b5-47a7-ba07-71ca962b2b80` passe de `OK` à `ABSENT`. Cette sortie laisse une ligne dans le journal, à la différence des cinq exclusions. Les listes de variations concordent à l’échelle de la journée. Il ne faut pas attribuer pour autant ces 39 mouvements à des modifications d’annuaire : une entrée ou une sortie de l’export lui-même laisse aussi une trace.
 
-Dans [perimetre.csv](docs/preuves/perimetre.csv), `cles_absentes` et `cles_sans_uic` comptent des **clés de gare**, `ecartes` des **équipements** jamais retenus du jour et `uuid_mixtes` des équipements alternativement retenus et écartés. Les champs `attendus_non_publies` et `publies_non_attendus` donnent les deux différences **après** filtrage. `ecarts_mouvements` compte les UUID appartenant à une seule des deux listes de variations.
+Dans [perimetre.csv](docs/preuves/perimetre.csv), `cles_absentes` et `cles_sans_uic` comptent des **clés de gare**, `ecartes` des **équipements** qui ne sont retenus à aucun relevé de la journée et `uuid_mixtes` des équipements alternativement retenus et écartés. Les champs `attendus_non_publies` et `publies_non_attendus` donnent les deux différences **après** filtrage. `ecarts_mouvements` compte les UUID appartenant à une seule des deux listes de variations.
 
 ### Test exploratoire initial · clés de gare stables seulement
 

@@ -61,9 +61,9 @@
    for(const [label,x,alerte] of [["Référence A",c.a.uuid,false],["Inventaire B",c.b.uuid,false],["Absents de B",c.absents_b,true],["Nouveaux dans B",c.seulement_b,true]]){
      const tile=noeud("div","",x&&alerte?"attention":"");tile.append(noeud("strong",N(x)),document.createTextNode(label));$("chiffres").append(tile)
    }
-   sub("action",demo?"Pourquoi cinq ? Dans cet exemple, les trois clés de gare des cinq ascenseurs sont introuvables dans l’annuaire. Train Nomade ne retient que les équipements dont la gare a un code UIC. Le comparateur garde les écarts bruts ; le contrôle de l’annuaire est séparé.":!c.communs?"Aucun identifiant en commun. Vérifiez la colonne choisie, la période et le périmètre des deux sources.":nb?"Vérifiez la période et le périmètre. Conservez les UUID sans correspondance à part, avec leur source et leur date. Un ajout ou un retrait peut être légitime.":"Les mêmes UUID sont présents. Ce contrôle ne garantit ni la fraîcheur, ni la localisation, ni l’état réel des équipements.");
+   sub("action",demo?"Ces cinq ascenseurs figurent chez la SNCF, mais pas dans le fichier de Train Nomade. Leurs trois identifiants de gare manquent dans l’annuaire SNCF. Train Nomade exige une gare identifiée avec un code UIC. Ici, on compare les deux fichiers sans appliquer ce filtre.":!c.communs?"Aucun identifiant en commun. Vérifiez la colonne choisie, la période et le périmètre des deux sources.":nb?"Vérifiez la période et le périmètre. Conservez les UUID sans correspondance à part, avec leur source et leur date. Un ajout ou un retrait peut être légitime.":"Les mêmes UUID sont présents. Ce contrôle ne garantit ni la fraîcheur, ni la localisation, ni l’état réel des équipements.");
    sub("contexte","A : "+r.noms.a+" · B : "+r.noms.b);
-   if(c.rattachements_modifies)sub("action","Changements entre deux UUID de gare : "+N(c.gares_differentes)+". Passages entre HORS_GARE et une clé : "+N(c.rattachements_modifies)+". Ne pas traiter HORS_GARE comme un identifiant. Vérifiez le périmètre et les dates.");
+   if(c.rattachements_modifies)sub("action","Identifiant de gare modifié : "+N(c.gares_differentes)+". Passages entre HORS_GARE et un identifiant de gare : "+N(c.rattachements_modifies)+". Ne pas traiter HORS_GARE comme un identifiant. Vérifiez le périmètre et les dates.");
    const detail=!c.types_comparables&&!c.gares_comparables?"Seuls les identifiants sont comparables.":N(c.types_comparables)+" types et "+N(c.gares_comparables)+" rattachements de gare comparables.";
    sub("noms",N(c.communs)+" UUID communs · "+detail+" "+(c.a.historique||c.b.historique?"Historique : toute apparition compte, y compris une sortie.":""));
    for(const k of cotes){
@@ -127,7 +127,7 @@
               attribution:k==="dec"?ex.attribution:ex.attribution.slice(0,1),cas:jour};
      presenter(r,k==="dec");
      demo=true;$("mode").classList.add("demo");sub("mode","Archives relues · "+jour);
-     if(k==="soir")sub("action","Le matin et le soir, les deux extraits ont le même périmètre et les mêmes clés de gare. Relisez maintenant le lot du matin face à celui de midi : un incident peut passer inaperçu entre deux comparaisons.");
+     if(k==="soir")sub("action","Le matin et le soir, les deux extraits ont le même périmètre et les mêmes clés de gare. Comparez plutôt les extraits du matin et de midi : des identifiants peuvent manquer dans un fichier intermédiaire.");
    }catch(e){
      if(appel!==version)return;
      dire("Archives du "+jour+" — "+String(e.message).slice(0,340),true)

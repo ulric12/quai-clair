@@ -64,6 +64,15 @@ class Dossier(unittest.TestCase):
             self.assertEqual(contenu["2026-11-24"]["entrees"],26)
             self.assertIn("preuves/perimetre.csv",Lecteur(p).liens)
 
+    def test_exemples_du_registre(self):
+        mouvements=csv_lire((R/"mouvements.csv").read_bytes())
+        jour=[r for r in mouvements if r["date"]=="2026-12-03"]
+        self.assertEqual([(r["uuid"],r["avant"],r["apres"]) for r in jour],
+                         [("4a2e4224-93b5-47a7-ba07-71ca962b2b80","OK","ABSENT")])
+        for p in self.pages:
+            self.assertCountEqual(re.findall(r'data-exemple="([^"]+)"',p),
+                                  ["2026-12-03","2026-11-24"])
+
     def test_fiches(self):
         cibles={x["uuid"] for x in csv_lire((R/"anciens_liens.csv").read_bytes())}
         for p in self.pages:

@@ -14,14 +14,14 @@
 <header><div class="wrap bar">
 <div class="brand">
 <a href="index.html" class="accueil" aria-label="Retour au dossier QuaiClair"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" aria-hidden="true" viewBox="0 0 48 48"><path d="M22 4C-1 4-1 39 22 39S45 4 22 4Z" fill="none" stroke="#fff" stroke-width="7"/><path d="M11 17H33M11 24H33" stroke="#fff" stroke-width="4"/><path d="M24 28L42 45" stroke="#fe572a" stroke-width="7"/></svg>
-QuaiClair</a><span>Contrôle de reprise</span></div>
+QuaiClair</a><span>Comparateur de fichiers</span></div>
 <span class="offline">Traitement local · sans envoi</span>
 </div></header>
 <main class="wrap">
 <section aria-labelledby="titre">
 <p class="caps intro">Qualité des données · Équipements en gare</p>
 <h1 id="titre">Quels équipements manquent à l’appel ?</h1>
-<p class="lead">Comparez les identifiants uniques (UUID) de deux fichiers avant de changer de source. Ce test ne compare pas les états de fonctionnement entre fichiers.</p>
+<p class="lead">Placez le fichier de référence en A et celui à vérifier en B. Le comparateur recherche les identifiants d’équipement (UUID) qui manquent ou apparaissent. Il ne compare pas les états de fonctionnement.</p>
 <div class="files">
 __COTES__
 </div>
@@ -40,7 +40,7 @@ __COTES__
 <details id="essais"><summary>Essayer avec de vrais fichiers, sans les télécharger</summary>
 <p>Chaque bouton remplace votre sélection et relit deux archives publiques intégrées. Les heures sont en UTC. Les résultats décrivent les fichiers de 2026, jamais un trajet en direct.</p>
 <div class="rejouer">
-<button id="cas-dec">27 déc. · Inventaire repris</button>
+<button id="cas-dec">27 déc. · SNCF et Train Nomade</button>
 <button id="cas-juin">15 juin · Mêmes effectifs</button>
 <button id="cas-midi">7 août · Matin et midi</button>
 <button id="cas-soir">7 août · Matin et soir</button>
@@ -65,7 +65,7 @@ __COTES__
 <label>Afficher<select id="type"><option value="">Tous les écarts</option><option value="absent_b">Absents de B</option><option value="seulement_b">Nouveaux dans B</option><option value="type_different">Type différent</option><option value="gare_differente">Gare différente</option><option value="rattachement_modifie">Avec ou sans gare</option></select></label></div>
 <p id="nb" role="status"></p><div id="liste"></div>
 <div class="navigation" id="pager"><button id="prev">Précédents</button><button id="next">Suivants</button></div>
-<aside id="sources"><strong>Rejouer l’exemple du 27 décembre 2026.</strong> Ouvrez « Essayer avec de vrais fichiers » et choisissez le 27 décembre pour refaire le calcul hors ligne. Les originaux sont <a href="__SOURCE_A__">l’export SNCF de 12 h 11 UTC</a> et <a href="__SOURCE_B__">le CSV quotidien Train Nomade</a>. Les cinq identifiants sont aussi absents du <a href="__NETEX__">NeTEx archivé le 28</a>. On retrouve exactement les cinq absences dans les 35 fichiers quotidiens proposés entre le 22 novembre et le 27 décembre. La <a href="https://trainnomade.fr/donnees/ascenseurs-gares/">règle publiée par Train Nomade, rubrique « Limites »</a>, explique ces cinq exclusions. Voir le <a href="index.html#registre">contrôle par jour</a>. Aucune conclusion sur l’état physique des appareils.</aside>
+<aside id="sources"><strong>Rejouer l’exemple du 27 décembre 2026.</strong> Ouvrez « Essayer avec de vrais fichiers » et choisissez le 27 décembre pour refaire le calcul hors ligne. Les originaux sont <a href="__SOURCE_A__">l’export SNCF de 12 h 11 UTC</a> et <a href="__SOURCE_B__">le CSV quotidien Train Nomade</a>. Les mêmes cinq identifiants manquent dans les 35 fichiers quotidiens disponibles du 22 novembre au 27 décembre et dans l’<a href="__NETEX__">inventaire SNCF (NeTEx) archivé le 28 décembre</a>. La <a href="https://trainnomade.fr/donnees/ascenseurs-gares/">règle publiée par Train Nomade, rubrique « Limites »</a>, explique ces cinq exclusions. Voir le <a href="index.html#registre">contrôle par jour</a>. Aucune conclusion sur l’état physique des appareils.</aside>
 </div>
 </section>
 </main>

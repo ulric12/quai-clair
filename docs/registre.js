@@ -15,10 +15,10 @@
     if(!r) return;
     const set=(id,texte)=>document.getElementById(id).textContent=texte;
     set("totalA",n(r.a));set("totalB",n(r.b));set("difference",n(r.a-r.b));
-    set("effectif", t(r.h.length+" extraits SNCF · "+r.n+" relevés déclarés dans le fichier quotidien",
-                        r.h.length+" SNCF snapshots · "+r.n+" readings reported in the daily file"));
-    set("apres", t("Après filtrage : "+n(r.att)+" UUID attendus. Écart : "+n(r.reste)+".",
-                   "After filtering: "+n(r.att)+" IDs expected. Difference: "+n(r.reste)+"."));
+    set("effectif", t(r.h.length+" extraits SNCF · "+r.n+" relevés chez Train Nomade",
+                        r.h.length+" SNCF snapshots · "+r.n+" Train Nomade readings"));
+    set("apres", t("Après contrôle des gares : "+n(r.att)+" équipements retenus. Écart : "+n(r.reste)+".",
+                   "After checking station IDs: "+n(r.att)+" IDs retained. Gap: "+n(r.reste)+"."));
     set("passages", t("Entrées : "+n(r.entrees)+" · Sorties : "+n(r.sorties),
                        "Entries: "+n(r.entrees)+" · Exits: "+n(r.sorties)));
     const fichiers=document.getElementById("fichiers");
@@ -37,12 +37,13 @@
       }
     };
   }
-  const exemple = document.getElementById("montrer24");
-  exemple.hidden=false;
-  exemple.onclick=()=>{
-    const jour = boutons.find(b=>b.dataset.jour==="2026-11-24");
-    choisir(jour);jour.focus({preventScroll:true});
-    document.querySelector(".band").scrollIntoView({block:"center"});
-  };
+  for (const exemple of document.querySelectorAll("[data-exemple]")) {
+    exemple.hidden=false;
+    exemple.onclick=()=>{
+      const jour = boutons.find(b=>b.dataset.jour===exemple.dataset.exemple);
+      choisir(jour);jour.focus({preventScroll:true});
+      document.querySelector(".band").scrollIntoView({block:"center"});
+    };
+  }
   choisir(boutons[boutons.length-1]);
 })();

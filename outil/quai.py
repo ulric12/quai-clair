@@ -22,7 +22,7 @@ from urllib.parse import urlparse
 from urllib.request import urlopen, Request
 from uuid import UUID
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 SOURCE = "https://eu.ftp.opendatasoft.com/sncf/G&C/"
 SIRI = SOURCE + "SIRI_accessibilite/SNCF_GC_accessibilite_gares_SIRI.xml"
 NETEX = SOURCE + "NeTEx_accessibilite/SNCF_GC_accessibilite_gares.xml"

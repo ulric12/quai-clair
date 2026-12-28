@@ -73,14 +73,14 @@ button,.pick,legend{font-weight:600}
 <header><div class="wrap bar">
 <div class="brand">
 <a href="index.html" class="accueil" aria-label="Retour au dossier QuaiClair"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" aria-hidden="true" viewBox="0 0 48 48"><path d="M22 4C-1 4-1 39 22 39S45 4 22 4Z" fill="none" stroke="#fff" stroke-width="7"/><path d="M11 17H33M11 24H33" stroke="#fff" stroke-width="4"/><path d="M24 28L42 45" stroke="#fe572a" stroke-width="7"/></svg>
-QuaiClair</a><span>Contrôle de reprise</span></div>
+QuaiClair</a><span>Comparateur de fichiers</span></div>
 <span class="offline">Traitement local · sans envoi</span>
 </div></header>
 <main class="wrap">
 <section aria-labelledby="titre">
 <p class="caps intro">Qualité des données · Équipements en gare</p>
 <h1 id="titre">Quels équipements manquent à l’appel ?</h1>
-<p class="lead">Comparez les identifiants uniques (UUID) de deux fichiers avant de changer de source. Ce test ne compare pas les états de fonctionnement entre fichiers.</p>
+<p class="lead">Placez le fichier de référence en A et celui à vérifier en B. Le comparateur recherche les identifiants d’équipement (UUID) qui manquent ou apparaissent. Il ne compare pas les états de fonctionnement.</p>
 <div class="files">
 <fieldset id="zonea">
 <legend><span><b>A</b>Fichier de référence</span></legend>
@@ -113,7 +113,7 @@ QuaiClair</a><span>Contrôle de reprise</span></div>
 <details id="essais"><summary>Essayer avec de vrais fichiers, sans les télécharger</summary>
 <p>Chaque bouton remplace votre sélection et relit deux archives publiques intégrées. Les heures sont en UTC. Les résultats décrivent les fichiers de 2026, jamais un trajet en direct.</p>
 <div class="rejouer">
-<button id="cas-dec">27 déc. · Inventaire repris</button>
+<button id="cas-dec">27 déc. · SNCF et Train Nomade</button>
 <button id="cas-juin">15 juin · Mêmes effectifs</button>
 <button id="cas-midi">7 août · Matin et midi</button>
 <button id="cas-soir">7 août · Matin et soir</button>
@@ -138,7 +138,7 @@ QuaiClair</a><span>Contrôle de reprise</span></div>
 <label>Afficher<select id="type"><option value="">Tous les écarts</option><option value="absent_b">Absents de B</option><option value="seulement_b">Nouveaux dans B</option><option value="type_different">Type différent</option><option value="gare_differente">Gare différente</option><option value="rattachement_modifie">Avec ou sans gare</option></select></label></div>
 <p id="nb" role="status"></p><div id="liste"></div>
 <div class="navigation" id="pager"><button id="prev">Précédents</button><button id="next">Suivants</button></div>
-<aside id="sources"><strong>Rejouer l’exemple du 27 décembre 2026.</strong> Ouvrez « Essayer avec de vrais fichiers » et choisissez le 27 décembre pour refaire le calcul hors ligne. Les originaux sont <a href="https://transport-data-gouv-fr-resource-history-prod.cellar-c2.services.clever-cloud.com/83655/83655.20261227.121133.161608.json">l’export SNCF de 12 h 11 UTC</a> et <a href="https://api.trainnomade.fr/donnees/v1/ascenseurs/2026-12-27.csv">le CSV quotidien Train Nomade</a>. Les cinq identifiants sont aussi absents du <a href="https://transport-data-gouv-fr-resource-history-prod.cellar-c2.services.clever-cloud.com/83968/83968.20261228.001335.296537.netex">NeTEx archivé le 28</a>. On retrouve exactement les cinq absences dans les 35 fichiers quotidiens proposés entre le 22 novembre et le 27 décembre. La <a href="https://trainnomade.fr/donnees/ascenseurs-gares/">règle publiée par Train Nomade, rubrique « Limites »</a>, explique ces cinq exclusions. Voir le <a href="index.html#registre">contrôle par jour</a>. Aucune conclusion sur l’état physique des appareils.</aside>
+<aside id="sources"><strong>Rejouer l’exemple du 27 décembre 2026.</strong> Ouvrez « Essayer avec de vrais fichiers » et choisissez le 27 décembre pour refaire le calcul hors ligne. Les originaux sont <a href="https://transport-data-gouv-fr-resource-history-prod.cellar-c2.services.clever-cloud.com/83655/83655.20261227.121133.161608.json">l’export SNCF de 12 h 11 UTC</a> et <a href="https://api.trainnomade.fr/donnees/v1/ascenseurs/2026-12-27.csv">le CSV quotidien Train Nomade</a>. Les mêmes cinq identifiants manquent dans les 35 fichiers quotidiens disponibles du 22 novembre au 27 décembre et dans l’<a href="https://transport-data-gouv-fr-resource-history-prod.cellar-c2.services.clever-cloud.com/83968/83968.20261228.001335.296537.netex">inventaire SNCF (NeTEx) archivé le 28 décembre</a>. La <a href="https://trainnomade.fr/donnees/ascenseurs-gares/">règle publiée par Train Nomade, rubrique « Limites »</a>, explique ces cinq exclusions. Voir le <a href="index.html#registre">contrôle par jour</a>. Aucune conclusion sur l’état physique des appareils.</aside>
 </div>
 </section>
 </main>
@@ -479,9 +479,9 @@ if(typeof module!=="undefined"&&module.exports)module.exports=Presence;
    for(const [label,x,alerte] of [["Référence A",c.a.uuid,false],["Inventaire B",c.b.uuid,false],["Absents de B",c.absents_b,true],["Nouveaux dans B",c.seulement_b,true]]){
      const tile=noeud("div","",x&&alerte?"attention":"");tile.append(noeud("strong",N(x)),document.createTextNode(label));$("chiffres").append(tile)
    }
-   sub("action",demo?"Pourquoi cinq ? Dans cet exemple, les trois clés de gare des cinq ascenseurs sont introuvables dans l’annuaire. Train Nomade ne retient que les équipements dont la gare a un code UIC. Le comparateur garde les écarts bruts ; le contrôle de l’annuaire est séparé.":!c.communs?"Aucun identifiant en commun. Vérifiez la colonne choisie, la période et le périmètre des deux sources.":nb?"Vérifiez la période et le périmètre. Conservez les UUID sans correspondance à part, avec leur source et leur date. Un ajout ou un retrait peut être légitime.":"Les mêmes UUID sont présents. Ce contrôle ne garantit ni la fraîcheur, ni la localisation, ni l’état réel des équipements.");
+   sub("action",demo?"Ces cinq ascenseurs figurent chez la SNCF, mais pas dans le fichier de Train Nomade. Leurs trois identifiants de gare manquent dans l’annuaire SNCF. Train Nomade exige une gare identifiée avec un code UIC. Ici, on compare les deux fichiers sans appliquer ce filtre.":!c.communs?"Aucun identifiant en commun. Vérifiez la colonne choisie, la période et le périmètre des deux sources.":nb?"Vérifiez la période et le périmètre. Conservez les UUID sans correspondance à part, avec leur source et leur date. Un ajout ou un retrait peut être légitime.":"Les mêmes UUID sont présents. Ce contrôle ne garantit ni la fraîcheur, ni la localisation, ni l’état réel des équipements.");
    sub("contexte","A : "+r.noms.a+" · B : "+r.noms.b);
-   if(c.rattachements_modifies)sub("action","Changements entre deux UUID de gare : "+N(c.gares_differentes)+". Passages entre HORS_GARE et une clé : "+N(c.rattachements_modifies)+". Ne pas traiter HORS_GARE comme un identifiant. Vérifiez le périmètre et les dates.");
+   if(c.rattachements_modifies)sub("action","Identifiant de gare modifié : "+N(c.gares_differentes)+". Passages entre HORS_GARE et un identifiant de gare : "+N(c.rattachements_modifies)+". Ne pas traiter HORS_GARE comme un identifiant. Vérifiez le périmètre et les dates.");
    const detail=!c.types_comparables&&!c.gares_comparables?"Seuls les identifiants sont comparables.":N(c.types_comparables)+" types et "+N(c.gares_comparables)+" rattachements de gare comparables.";
    sub("noms",N(c.communs)+" UUID communs · "+detail+" "+(c.a.historique||c.b.historique?"Historique : toute apparition compte, y compris une sortie.":""));
    for(const k of cotes){
@@ -545,7 +545,7 @@ if(typeof module!=="undefined"&&module.exports)module.exports=Presence;
               attribution:k==="dec"?ex.attribution:ex.attribution.slice(0,1),cas:jour};
      presenter(r,k==="dec");
      demo=true;$("mode").classList.add("demo");sub("mode","Archives relues · "+jour);
-     if(k==="soir")sub("action","Le matin et le soir, les deux extraits ont le même périmètre et les mêmes clés de gare. Relisez maintenant le lot du matin face à celui de midi : un incident peut passer inaperçu entre deux comparaisons.");
+     if(k==="soir")sub("action","Le matin et le soir, les deux extraits ont le même périmètre et les mêmes clés de gare. Comparez plutôt les extraits du matin et de midi : des identifiants peuvent manquer dans un fichier intermédiaire.");
    }catch(e){
      if(appel!==version)return;
      dire("Archives du "+jour+" — "+String(e.message).slice(0,340),true)

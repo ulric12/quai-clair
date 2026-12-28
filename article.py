@@ -89,7 +89,7 @@ def ecrire_page(lang):
 <meta property="og:image:alt" content="{t("Coupe schématique de l’ascenseur 3088","Cutaway drawing of lift 3088")}">
 <meta property="og:url" content="https://ulric12.github.io/quai-clair/{t("","en.html")}">
 <meta property="og:title" content="{titre} — QuaiClair">
-<meta property="og:description" content="{t("Cinq ascenseurs écartés pour trois clés de gare. Rejouez le contrôle sur 35 journées.","Five lifts, three station keys. Replay the inventory check across 35 days.")}">
+<meta property="og:description" content="{t("Pourquoi cinq ascenseurs manquent-ils à l’appel ? Comparez les fichiers sur 35 jours.","Why are five lifts missing? Compare the files across 35 days.")}">
 <link rel="alternate" href="{t("en","index")}.html" hreflang="{t("en","fr")}">
 <link rel="icon" href="sceau.svg" type="image/svg+xml">
 <link rel="stylesheet" href="feuille.css">
@@ -109,8 +109,8 @@ def ecrire_page(lang):
 <section class="hero">
 <div><div class="ticket">{t("Feuille de contrôle nº 01","Inspection sheet no. 01")} &nbsp; / &nbsp; 28.12.26</div>
 <h1>{t("Où est passé<br>le <span>3088</span> ?","Where’s<br>lift <span>3088</span>?")}</h1>
-<p class="lead">{t("Dimanche 27 décembre. Quatre fois, les fichiers de la SNCF indiquent «&nbsp;KO&nbsp;» pour l’ascenseur 3088. Dans l’historique de Train Nomade, aucune ligne. Pour comprendre pourquoi, il faut chercher sa gare.","Sunday, 27 December. Four SNCF files list lift 3088 as “KO”. In Train Nomade’s daily file there’s no row for it. To find out why, look up its station.")}</p>
-<div class="nav">{action("comparer.html#dec",t("Refaire le calcul","Run the check"))}{jump("quai-clair-01.pdf",t("Lire l’étude (PDF)","Study (PDF, FR)"))}</div>
+<p class="lead">{t("Dimanche 27 décembre. Dans quatre relevés, la SNCF signale l’ascenseur 3088 hors service («&nbsp;KO&nbsp;»). Train Nomade, le site qui archive ces données, ne le mentionne pas une seule fois ce jour-là. Pourquoi&nbsp;?","Sunday, 27 December. Four SNCF snapshots list lift 3088 as out of service (“KO”). Train Nomade, a website that archives these reports, has no record of it that day. Why?")}</p>
+<div class="nav">{action("comparer.html#dec",t("Comparer les fichiers","Compare files"))}{jump("quai-clair-01.pdf",t("Lire l’étude (PDF)","Study (PDF, FR)"))}</div>
 {"" if fr else '<p class="small" style="margin-top:14px">The two offline tools are in French.</p>'}
 </div>
 <figure><img alt="{t("Dessin en coupe d’un ascenseur de quai portant le numéro 3088.","Cutaway drawing of a platform lift numbered 3088.")}" width="640" height="532" src="3088.svg">
@@ -118,59 +118,60 @@ def ecrire_page(lang):
 </section>
 <section class="slab">
 {ligne(1,t("La ligne manquante","The missing row"),t("27 décembre 2026 · UTC","27 December 2026 · UTC"))}
-<div class="split"><div><h2>{t("Le 3088 a un état. Sa gare est introuvable.","The lift ID checks out. The station key doesn’t.")}</h2>
-<p>{t("Deux clés figurent dans le fichier SNCF. L’une identifie l’ascenseur, c’est son <b>UUID</b>. L’autre désigne sa gare. Pour le 3088, cette seconde clé ne renvoie à aucune ligne de l’annuaire consulté.","The SNCF file has two keys. One is the lift’s unique ID, its <b>UUID</b>. The other identifies the station. For lift 3088, that second key has no match in the directory we checked.")}</p>
-<p>{t("Train Nomade ne retient un équipement que si sa gare figure dans l’annuaire avec un code ferroviaire <b>UIC</b>. Si le lien manque toute la journée, l’équipement n’a pas de ligne, pas même une ligne «&nbsp;ABSENT&nbsp;».","Train Nomade includes equipment only when the directory lists its station with a railway code (<b>UIC</b>). If that link is missing all day, the equipment has no row, not even one marked “ABSENT”.")}</p></div>
+<div class="split"><div><h2>{t("C’est le lien avec la gare qui manque.","The missing link is the station.")}</h2>
+<p>{t("3088, c’est le numéro local de l’ascenseur. Pour le retrouver d’un fichier à l’autre, on utilise son identifiant unique, l’<b>UUID</b>. Le fichier SNCF contient aussi un identifiant de gare. C’est celui-ci qui manque dans l’annuaire SNCF du jour.","3088 is the local lift number. To track the lift across files, we use its unique identifier, or <b>UUID</b>. The SNCF file also lists a station ID. That ID has no match in the station directory we checked for the day.")}</p>
+<p>{t("Train Nomade ne retient un équipement que si sa gare figure dans cet annuaire avec un code ferroviaire, le <b>code UIC</b>. Le 3088 ne remplit cette condition à aucun relevé. Il n’a donc pas de ligne, même avec la mention «&nbsp;ABSENT&nbsp;».","Train Nomade includes equipment only when the directory lists its station with a railway code (<b>UIC</b>). If that link is missing all day, the equipment has no row, not even one marked “ABSENT”.")}</p></div>
 <div class="clip">
 <h3>ASC.PMR 3088 Voie 2</h3><code>{u}</code>
 <ul class="reads">{"".join("<li>"+lien(url,heure[:5]+"<b>KO</b>")+"</li>" for heure,url in dernier["h"])}</ul>
-<div class="empty">{lien(dernier["q"],"Train Nomade · JSON")} <strong>{t("UUID absent","UUID absent")}</strong></div>
-<p class="small">{t("Les heures sont celles de l’archivage des fichiers SNCF. Les liens ouvrent les sources. « KO » est la valeur publiée, pas un constat sur le quai.","Times are archival timestamps for the SNCF files. Links open the sources. “KO” is a published value, not an on-site observation.")}</p>
+<div class="empty">{lien(dernier["q"],"Train Nomade · JSON")} <strong>{t("Aucune ligne","No row")}</strong></div>
+<p class="small">{t("Chaque heure ouvre le fichier SNCF archivé à cet instant. Nous comparons les données publiées, sans vérifier l’ascenseur sur place.","Times are archival timestamps for the SNCF files. Links open the sources. “KO” is a published value, not an on-site observation.")}</p>
 <div class="sourcebar">{lien("atelier.html#fiche-"+u,t("Fiche du 3088 ↗","Review lift 3088 ↗"))}{lien(tn,t("La règle de Train Nomade · « Limites »","Train Nomade’s rule · “Limites” (FR)"))}</div>
 </div></div></section>
 <section class="slab" id="registre">
 {ligne(2,t("Le registre","Daily log"),t("22 novembre — 27 décembre","22 November — 27 December"))}
 <h2>{t("Les cinq mêmes, 35 fois.","The same five, 35 times.")}</h2>
-<div class="twins"><div><p>{t("Pour chaque journée, réunissons les identifiants des extraits SNCF. En face, prenons tous ceux que cite Train Nomade, y compris les équipements qui entrent ou sortent en cours de journée.","For each local day, take the union of IDs in the SNCF snapshots. Compare it with every ID mentioned by Train Nomade, including entries and exits during the day.")}</p></div>
-<div><p>{t("Le nombre d’équipements varie. La différence, elle, tient toujours sur les mêmes cinq lignes, dont le 3088. Aucun identifiant ne fait le trajet inverse. <b>Choisissez une date.</b>","Inventory sizes change. The difference is always the same five IDs, including lift 3088. No ID appears only on the other side. <b>Pick a day.</b>")}</p></div></div>
+<div class="twins"><div><p>{t("Pour chaque jour, nous comparons deux listes : les équipements cités dans les extraits SNCF et ceux que mentionne Train Nomade. Un appareil compte une seule fois par liste, même si son état change plusieurs fois.","Each day we compare two lists: all the IDs in the SNCF snapshots and all those in Train Nomade’s daily file. Each ID counts once per list, even if its status changes several times.")}</p></div>
+<div><p>{t("Les mêmes cinq ascenseurs, dont le 3088, figurent uniquement dans les fichiers SNCF. Aucun équipement ne figure uniquement chez Train Nomade. <b>Choisissez une date pour comparer les listes.</b>","Inventory sizes change. The difference is always the same five IDs, including lift 3088. No ID appears only in Train Nomade’s file. <b>Pick a day.</b>")}</p></div></div>
 <div class="band">
 <div class="dates" role="group" aria-label="{t("Choisir une journée","Choose a day")}">{calendrier()}
-<p class="small">{t("Un point par extrait SNCF. Case hachurée : aucun fichier quotidien au catalogue archivé. Jours de Paris (UTC+1).","One dot per SNCF snapshot. Hatched: no daily file in the archived catalogue. Paris days (UTC+1).")}</p>
+<p class="small">{t("Un point par extrait SNCF. Le 6 décembre est hachuré : il manque le fichier de Train Nomade. Les journées suivent l’heure de Paris (UTC+1).","One dot per SNCF snapshot. The hatched date, 6 December, has no Train Nomade file. Days follow Paris time (UTC+1).")}</p>
 <noscript>{lien("preuves/jours.csv",t("Sans JavaScript : ouvrir les 35 résultats","Without JavaScript: open all 35 results"))}</noscript>
 </div>
 <div class="result" id="affiche" aria-live="polite" aria-atomic="true">
 <h3>27 {mois[12]} 2026</h3>
-<div id="manquant" hidden><p>{t("Le catalogue conservé le 28 décembre saute du 5 au 7. Aucune comparaison pour le 6. Surtout, n’inscrivons pas zéro dans cette case.","The catalogue saved on 28 December jumps from the 5th to the 7th. There is no comparison for the 6th. In particular, do not enter zero here.")}</p></div>
+<div id="manquant" hidden><p>{t("Aucun fichier Train Nomade pour le 6 décembre. Impossible de calculer l’écart : la case vide ne signifie pas que les deux listes sont identiques.","There is no Train Nomade file for 6 December. We cannot compare the lists. A blank date does not mean they match.")}</p></div>
 <div id="jour">
-<p class="small" id="effectif">{t("4 extraits SNCF · 23 relevés déclarés dans le fichier quotidien","4 SNCF snapshots · 23 readings reported in the daily file")}</p>
+<p class="small" id="effectif">{t("4 extraits SNCF · 23 relevés chez Train Nomade","4 SNCF snapshots · 23 Train Nomade readings")}</p>
 <div class="nums"><div><span id="totalA">2 583</span><small>SNCF</small></div><i>−</i><div><span id="totalB">2 578</span><small>Train Nomade</small></div><i>=</i><div><span id="difference">5</span><small>{t("écart","gap")}</small></div></div>
-<p class="corrige" id="apres">{t("Après filtrage : 2 578 UUID attendus. Écart : 0.","After filtering: 2,578 IDs expected. Difference: 0.")}</p>
+<p class="corrige" id="apres">{t("Après contrôle des gares : 2 578 équipements retenus. Écart : 0.","After checking station IDs: 2,578 IDs retained. Gap: 0.")}</p>
 <p class="small" id="passages"></p>
 <div class="tiny">{t("Sources · heures UTC","Sources · UTC")}</div>
 <div id="fichiers" class="pieces"></div></div></div>
 </div>
 <div class="twins bilan">
 <div><h3>{t("Après le filtre, les listes coïncident.","After filtering, the lists match.")}</h3>
-<p>{t("Nous avons repris les 135 extraits, en utilisant le dernier annuaire archivé avant chaque journée. Les cinq ascenseurs renvoient à <b>trois clés de gare introuvables</b>. Une fois ces cinq UUID écartés, chaque liste correspond exactement au fichier de la journée, dans les deux sens.","We checked all 135 snapshots against the latest directory archived before each day. The five lifts point to <b>three missing station keys</b>. After filtering, both lists contain exactly the same IDs on each of the 35 days.")}</p></div>
+<p>{t("Nous avons appliqué la règle de Train Nomade aux 135 extraits SNCF, avec le dernier annuaire archivé avant chaque journée. Les cinq ascenseurs renvoient à <b>trois identifiants de gare absents de l’annuaire</b>. Après ce filtre, les deux listes contiennent exactement les mêmes identifiants, jour après jour.","We checked all 135 snapshots against the latest directory archived before each day. The five lifts point to <b>three missing station keys</b>. After filtering, both lists contain exactly the same IDs on each of the 35 days.")}</p></div>
 <div><h3>{t("Alors, que veut dire « ABSENT » ?","What does “ABSENT” mean, then?")}</h3>
-<p>{t("Une entrée ou une sortie en cours de journée laisse une trace. Nous en comptons 39 : 36 entrées et 3 sorties. Train Nomade précise aussi qu’une gare identifiée plus tard ne fait pas réapparaître les lignes des jours passés.","An entry or exit during the day leaves a record. We counted 36 entries and 3 exits. Train Nomade also explains that when a station is identified later, earlier days are not backfilled.")}</p>
-<button type="button" class="extrait" id="montrer24" hidden>{t("Voir les 26 entrées du 24 novembre ↑","See 26 entries on 24 November ↑")}</button></div>
+<p>{t("Le 3 décembre, un autre appareil passe de «&nbsp;OK&nbsp;» à «&nbsp;ABSENT&nbsp;» : il sort de la liste suivie en cours de journée. Une ligne en garde la trace. Cela ne veut pas dire qu’il est en panne. Sur 35 jours, on compte 3 sorties et 36 entrées. Le 3088, lui, ne figure jamais dans la liste.","On 3 December, a different device goes from “OK” to “ABSENT”: it drops off the list during the day. That change leaves a row. It does not show a breakdown. We found 3 exits and 36 entries over 35 days. Lift 3088 never appears on the list.")}</p>
+<div class="exemples"><button type="button" class="extrait" id="montrer3" data-exemple="2026-12-03" hidden>{t("Voir la sortie du 3 décembre ↑","See the exit on 3 December ↑")}</button>
+<button type="button" class="extrait" id="montrer24" data-exemple="2026-11-24" hidden>{t("Voir les 26 entrées du 24 novembre ↑","See 26 entries on 24 November ↑")}</button></div></div>
 </div>
 <p class="small reserve">{t("Les instants de consultation des annuaires peuvent différer. Nos extraits sont espacés de plusieurs heures et seuls 23 fichiers quotidiens déclarent 24 relevés. Un accord sur les listes ne valide ni les horaires ni les états des appareils.","Directory retrieval times can differ. The snapshots are hours apart and only 23 daily files report 24 readings. Matching IDs do not validate times or equipment status.")}</p>
 <div class="sourcebar">{lien("preuves/perimetre.csv",t("Contrôle des 35 jours · CSV","35-day check · CSV"))}{lien("preuves/mouvements.csv",t("39 mouvements · CSV","39 transitions · CSV"))}{lien("preuves/jours.csv",t("Comptages bruts · CSV","Raw counts · CSV"))}{lien("preuves/cas.csv",t("Écarts par UUID · CSV","Differences by ID · CSV"))}{lien("preuves/sources.csv",t("Sources · CSV","Sources · CSV"))}</div>
 </section>
 <section id="fiches" class="slab">
 {ligne(3,t("Les anciennes fiches","Historical records"),t("31 inventaires NeTEx · mars — octobre","31 NeTEx inventories · March — October"))}
-<h2>{t("Le 3088 avait une gare.","Lift 3088 had a station.")}</h2>
+<h2>{t("Où la SNCF classait-elle le 3088 ?","Where was lift 3088 listed?")}</h2>
 <div class="twins">
-<p>{t("Dans l’inventaire SNCF produit le 4 octobre, la fiche du 3088 se trouve sous le nom de Saint-Germain-en-Laye Bel-Air – Fourqueux. Dans celui du 11, elle manque. Son voisin, le 3089, avait déjà disparu puis reparu.","On 4 October, the SNCF inventory filed 3088 under Saint-Germain-en-Laye Bel-Air – Fourqueux. In the 11 October file it was missing. Its neighbour 3089 had already disappeared once and returned.")}</p>
-<aside class="note">{t("<b>Pourquoi ne pas recopier le dernier nom connu ?</b> À Cagnes-sur-Mer, deux ascenseurs ont gardé leur UUID alors que la clé de gare a changé. L’ancienne fiche est une pièce à montrer, pas une correction.","<b>Why not copy the last known station?</b> At Cagnes-sur-Mer, two lifts kept their equipment IDs while the station key changed. An old record is evidence to discuss, not a correction.")}</aside>
+<p>{t("Dans l’inventaire SNCF produit le 4 octobre, la fiche du 3088 se trouve sous le nom de Saint-Germain-en-Laye Bel-Air – Fourqueux. Dans celui du 11, elle manque. La fiche de son voisin, le 3089, avait déjà disparu puis reparu.","On 4 October, the SNCF inventory filed 3088 under Saint-Germain-en-Laye Bel-Air – Fourqueux. In the 11 October file it was missing. The record for the neighbouring lift, 3089, had already disappeared once and returned.")}</p>
+<aside class="note">{t("<b>Pourquoi ne pas recopier le dernier nom connu ?</b> À Cagnes-sur-Mer, deux ascenseurs ont gardé leur UUID alors que la clé de gare a changé. La dernière fiche connue ne suffit donc pas pour corriger celle d’aujourd’hui.","<b>Why not copy the last known station?</b> At Cagnes-sur-Mer, two lifts kept their equipment IDs while the station key changed. An old record is evidence to discuss, not a correction.")}</aside>
 </div>
 <div class="records">
 <div class="head tiny"><span>{t("Équipement · UUID","Equipment · UUID")}</span><span>{t("Gare historique","Historical station")}</span><span>{t("24 mars → 11 oct.","24 March → 11 Oct.")}</span><span></span></div>
 {"".join(dossier(p) for p in ("b059","4762","206d","754d","f826"))}
 </div>
-<p class="small">{t("Un trait par version, par ordre de publication, sans échelle de temps. Bleu : fiche présente. Gris : fiche absente. La seule fiche de Nice porte le statut XML « other ». Les dates ouvrent les anciens inventaires, pas un itinéraire.","One mark per version in publication order, not elapsed time. Blue means present. Grey means absent. The only Nice record has XML status “other”. Dates open historical inventories, not directions.")}</p>
+<p class="small">{t("Le nombre sur 31 indique combien d’inventaires contiennent la fiche. Un trait par inventaire, par ordre de publication. Bleu : fiche présente. Gris : fiche absente. La seule fiche de Nice porte le statut XML « other ». Les dates ouvrent les anciens inventaires, pas un itinéraire.","The count shows how many of the 31 inventories include the record. Each mark represents one inventory in publication order. Blue means present. Grey means absent. The only Nice record has XML status “other”. Dates open historical inventories, not directions.")}</p>
 <div class="sourcebar">{lien("preuves/anciens_liens.csv",t("UUID complets · CSV","Full IDs · CSV"))}{lien("preuves/plans.csv",t("155 vérifications · CSV","155 checks · CSV"))}{lien("preuves/archives.csv",t("31 versions · CSV","31 versions · CSV"))}</div>
 </section>
 <section class="slab">
@@ -180,17 +181,17 @@ def ecrire_page(lang):
 <article><div class="tiny">{t("15 juin / à six heures d’écart","15 June / six hours apart")}</div>
 <div class="big">2 648 → 2 648</div>
 <h3>{t("Mêmes appareils, autres gares ?","Same IDs, different stations?")}</h3>
-<p>{t("Les 2 648 identifiants sont identiques. Mais 16 valeurs de gare changent. Quatorze quittent la catégorie HORS_GARE. Deux passent d’une clé de gare à une autre : nos deux ascenseurs de Cagnes.","All 2,648 IDs match. Yet 16 station values change: 14 leave the HORS_GARE category, while two switch from one station key to another. Those are the two Cagnes lifts.")}</p>
+<p>{t("Les deux fichiers recensent les mêmes 2 648 équipements. Pour 14 d’entre eux, un identifiant de gare remplace la mention HORS_GARE. Pour les deux ascenseurs de Cagnes, l’identifiant de gare change.","All 2,648 IDs match. Yet 16 station values change: 14 leave the HORS_GARE category, while two switch from one station key to another. Those are the two Cagnes lifts.")}</p>
 {jump("comparer.html#juin",t("Voir les 16 lignes","Inspect all 16 rows"))}</article>
 <article><div class="tiny">{t("7 août / matin, midi, soir","7 August / morning, noon, evening")}</div>
 <div class="big">2 645 → 1 503 → 2 645</div>
-<h3>{t("Le trou de midi","The hole at noon")}</h3>
-<p>{t("Entre matin et soir, aucun écart de liste. À midi, 1 142 identifiants manquent et cinq autres ont chacun deux lignes, « OK » et « KO ». Ce ne sont pas les cinq de décembre. Garder la dernière ligne donnerait au tri le pouvoir de choisir l’état.","Morning and evening have identical ID sets. At noon 1,142 are missing. Five other IDs each appear as both “OK” and “KO”. They are not the December five. Keeping the last row would let sort order decide the status.")}</p>
-{jump("comparer.html#midi",t("Voir le refus à midi","See the rejected file"))}{jump("comparer.html#soir",t("Matin / soir","Morning / evening"))}</article>
+<h3>{t("Les absents de midi","Missing at noon")}</h3>
+<p>{t("Entre matin et soir, aucun écart de liste. À midi, 1 142 identifiants manquent et cinq autres ont chacun deux lignes, « OK » et « KO ». Ce ne sont pas les cinq de décembre. Si l’on gardait la dernière ligne, il suffirait d’inverser le tri pour changer l’état affiché.","Morning and evening have identical ID sets. At noon 1,142 are missing. Five other IDs each appear as both “OK” and “KO”. They are not the December five. Keeping the last row would let sort order decide the status.")}</p>
+{jump("comparer.html#midi",t("Pourquoi le fichier est refusé","See the rejected file"))}{jump("comparer.html#soir",t("Matin / soir","Morning / evening"))}</article>
 </div></section>
 <section class="slab">
 {ligne(5,t("Le geste utile","A practical check"),t("Avant publication","Before publishing"))}
-<div class="split"><div><h2>{t("Conserver la trace<br>du tri.","Keep a record<br>of what you filter.")}</h2>
+<div class="split"><div><h2>{t("Garder la trace<br>des exclusions.","Keep a record<br>of what you filter.")}</h2>
 {action("comparer.html",t("Tester mes fichiers","Check my own files"))}</div>
 <div>
 <p>{t("Comparez les UUID avant et après chaque transformation. Si la gare est introuvable, gardez l’équipement dans une liste à vérifier avec sa clé d’origine, sa source et sa date. Si l’exclusion est voulue, écrivez pourquoi.","Compare IDs before and after each transformation. If a station cannot be resolved, keep the equipment in a review list with its original key, source and date. If an exclusion is intentional, say why.")}</p>
@@ -199,12 +200,12 @@ def ecrire_page(lang):
 </div></div></section>
 </article></main>
 <footer id="sources">
-{ligne(6,t("Colophon","Colophon"),t("Étude indépendante","Independent study"))}
+{ligne(6,t("Sources et crédits","Sources and credits"),t("Étude indépendante","Independent study"))}
 <div class="twins"><div><p>{t("SNCF Gares &amp; Connexions, SNCF Open Data","SNCF Gares &amp; Connexions, SNCF Open Data")} · {lien(sncf,t("états horaires","hourly status"))} · {lien(nouveau,"NeTEx / SIRI-FM")} · {lien(gare,t("gares","stations"))} · {lien(pan,t("archives du Point d’accès national","French National Access Point archives"))}.</p>
 <p>Ascenseurs des gares : {lien(tn,"Train Nomade")}, d’après l’état de fonctionnement des équipements publié par la SNCF. {t("Atelier","Review tool")} : © {lien("https://www.openstreetmap.org/copyright","OpenStreetMap contributors")}.</p></div>
 <div><p>{t("Données","Data")} : {lien("https://opendatacommons.org/licenses/odbl/1-0/","ODbL 1.0")}. {t("Texte et dessin","Text and drawing")} : QuaiClair, {lien("https://creativecommons.org/licenses/by/4.0/","CC BY 4.0")}. Barlow &amp; Barlow Condensed : {lien("polices/barlow-OFL.txt","SIL OFL")}. {t("Aucune affiliation aux services cités.","No affiliation with the services mentioned.")}</p>
 <p>{lien("quai-clair-01.pdf",t("Étude et méthode · PDF","Study and methods · PDF (FR)"))} · {lien("preuves/controle_sql.csv",t("Contre-lecture SQLite","SQLite cross-check"))}</p></div></div>
-<div class="sourcebar">{lien("https://github.com/ulric12/quai-clair",t("Code et archives sur GitHub ↗","Code and data on GitHub ↗"))}{lien("https://github.com/ulric12/quai-clair/releases/download/v1.0.0/QuaiClair-lecture.zip",t("Édition hors ligne · ZIP","Offline edition · ZIP"))}{lien("https://github.com/ulric12/quai-clair/blob/main/METHODE.md",t("Détail des calculs","Full method (FR)"))}</div>
+<div class="sourcebar">{lien("https://github.com/ulric12/quai-clair",t("Code et archives sur GitHub ↗","Code and data on GitHub ↗"))}{lien("https://github.com/ulric12/quai-clair/releases/download/v1.0.1/QuaiClair-lecture.zip",t("Édition hors ligne · ZIP","Offline edition · ZIP"))}{lien("https://github.com/ulric12/quai-clair/blob/main/METHODE.md",t("Détail des calculs","Full method (FR)"))}</div>
 <div class="mast"><a class="brand" href="#haut"><img src="sceau.svg" width="42" height="42" alt="">QuaiClair</a><a href="#haut">{t("Retour en tête ↑","Back to top ↑")}</a></div>
 </footer>
 <script type="application/json" id="serie">{json.dumps(series,separators=(",",":"))}</script>
