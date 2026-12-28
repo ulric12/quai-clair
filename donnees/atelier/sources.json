@@ -1,0 +1,44 @@
+{
+  "siri": {
+    "url": "https://eu.ftp.opendatasoft.com/sncf/G&C/SIRI_accessibilite/SNCF_GC_accessibilite_gares_SIRI.xml",
+    "debut": "2026-12-28T10:32:14.480705+00:00",
+    "fin": "2026-12-28T10:32:14.972375+00:00",
+    "date_http": "Mon, 28 Dec 2026 10:32:14 GMT",
+    "modification": "Thu, 24 Dec 2026 16:14:04 GMT",
+    "taille": 622479,
+    "sha256": "fbae7fb4502579f02f88c285c2a5367e047e6f424b1286a35b45f7b971b39f8c"
+  },
+  "horaire": {
+    "url": "https://ressources.data.sncf.com/api/explore/v2.1/catalog/datasets/etat-fonctionnement-elevatique-gare/exports/json",
+    "debut": "2026-12-28T10:32:15.457875+00:00",
+    "fin": "2026-12-28T10:32:15.908255+00:00",
+    "date_http": "Mon, 28 Dec 2026 10:32:15 GMT",
+    "modification": null,
+    "taille": 604252,
+    "sha256": "89545a85d84ae2f10d1c2b699f548e7239a81eb5aaeb0f3458f9f36251c18d02"
+  },
+  "netex": {
+    "url": "https://eu.ftp.opendatasoft.com/sncf/G&C/NeTEx_accessibilite/SNCF_GC_accessibilite_gares.xml",
+    "debut": "2026-12-28T10:32:16.849758+00:00",
+    "fin": "2026-12-28T10:32:17.889627+00:00",
+    "date_http": "Mon, 28 Dec 2026 10:32:16 GMT",
+    "modification": "Sun, 27 Dec 2026 19:08:36 GMT",
+    "taille": 16865015,
+    "sha256": "c2b32cccde49d92d9023a8a3b64f1d73261ee457823adad2f77cf724e2f47ced"
+  },
+  "liste": {
+    "url": "https://ressources.data.sncf.com/api/explore/v2.1/catalog/datasets/gares-de-voyageurs/exports/json",
+    "debut": "2026-12-28T11:11:32.524272+00:00",
+    "fin": "2026-12-28T11:11:34.551783+00:00",
+    "code": 200,
+    "url_finale": "https://ressources.data.sncf.com/api/explore/v2.1/catalog/datasets/gares-de-voyageurs/exports/json",
+    "date_http": "Mon, 28 Dec 2026 11:11:33 GMT",
+    "modification": null,
+    "etag": null,
+    "cache_age": null,
+    "encodage": "gzip",
+    "octets_recus": 189839,
+    "sha256": "e43f63edf6e7fcec06012bfe4a706a46823ffdb943dfb06f59be40def32df097",
+    "taille": 630512
+  }
+}

@@ -1,0 +1,81 @@
+// Exécuté uniquement dans la copie de test. N'écrit aucun fichier sur l'ordinateur.
+(async()=>{
+ const reussites=[],echecs=[],captures=[],erreurs=[];
+ const ok=(v,n)=>{(v?reussites:echecs).push(n);};
+ const change=(id,t,evt='change')=>{$(id).value=t;$(id).dispatchEvent(new Event(evt,{bubbles:true}));};
+ const clic=id=>$(id).click();
+ const filtre=id=>document.querySelector('[data-filtre="'+id+'"]').click();
+ const mot=t=>change('recherche',t,'input');
+ window.addEventListener('error',e=>erreurs.push(e.message));
+ // Empêcher téléchargement, boîte d'impression ou écriture dans le presse-papiers dans les tests.
+ enregistrerFichier=(nom,contenu,type)=>captures.push({nom,contenu,type});
+ try{
+  ok(choix.length===68&&byId.get(actuel).numero==='5215','Premier cas');
+  ok($('fiche').textContent.includes('5204')&&$('fiche').textContent.includes('KO'),'Démonstration');
+  ok(document.documentElement.scrollWidth<=innerWidth,'Largeur initiale');
+  document.querySelector('[data-lien]').click();
+  ok(byId.get(actuel).numero==='5204'&&$('fiche').textContent.includes('6,77'),'Doublon distant');
+  clic('avant');ok(byId.get(actuel).numero==='5215','Retour');
+  clic('suivant');ok(byId.get(actuel).numero==='5204','Suite');
+  clic('question');ok($('texte').value.includes('13155707367')&&$('texte').value.includes('5650169521'),'Texte de demande');
+  clic('sauverTexte');ok(captures.at(-1).nom.endsWith('.txt'),'Export question');
+  clic('fermer');
+  mot('Uzerche');ok(choix.length===2&&$('fiche').textContent.includes('Dax')&&$('fiche').textContent.includes('282,13'),'Recherche de gare');
+  mot('5204');ok(choix.length===2,'Recherche de référence');
+  mot('87391102');const mp=choix.map(e=>e.id).join();
+  ok(choix.length===14&&new Set(choix.map(e=>e.id)).size===14,'Recherche UIC sans répétition');
+  mot('87391003');ok(choix.map(e=>e.id).join()===mp&&$('fiche').textContent.includes('87391011'),'Trois codes de la même gare');
+  clic('csv');ok(captures.at(-1).contenu.includes('87391003 | 87391011 | 87391102')&&captures.at(-1).contenu.trim().split('\n').length===15,'Une ligne CSV par ascenseur');
+  mot('00000000');ok(choix.length===0,'Pas de correspondance fortuite entre UUID et UIC');
+  mot('f82618f2');ok(choix.length===1&&$('fiche').textContent.includes('Nice Pont Michel')&&$('fiche').textContent.includes('24 mars 2026'),'Preuve du premier plan');
+  ok($('fiche').textContent.includes('pas une attribution actuelle')&&!choix[0].gid&&codesGare(choix[0]).length===0,'Ancien rattachement isolé du champ gare');
+  clic('question');ok($('texte').value.includes('83968.20260403')&&$('texte').value.includes('Nice Pont Michel'),'Référence dans la demande');
+  clic('fermer');
+  mot('Cagnes-sur-Mer');ok(choix.filter(v=>v.hors?.trace).length===2,'Deux archives à Cagnes');
+  mot('Saint-Lazare');ok(choix.length>1&&choix.every(x=>simple(x.gare).includes('saintlazare')||simple(x.nom).includes('saintlazare')),'Recherche accent et tiret');
+  mot('zzzabsentzz');ok(choix.length===0&&$('csv').disabled,'Aucun résultat');
+  clic('reset');ok(choix.length===1684,'Réinitialisation');
+  clic('plus');ok(page===1&&actuel===choix[30].id,'Page suivante');
+  clic('moins');ok(page===0,'Page précédente');
+  filtre('niveaux');ok(choix.length===53&&choix.every(niveau),'Niveaux');
+  filtre('candidat');ok(choix.length===497&&$('fiche').textContent.includes('septembre'),'Stabilité');
+  change('raison','absent_netex');ok(choix.length===5&&choix.every(x=>!x.gare),'Absences');
+  filtre('revoir');
+  const id=actuel;
+  const note='=1+2; "z" <img id=intrus src=x>\nà revoir';
+  change('avis','1');change('note',note,'input');ok(notes.size===1&&sales,'Avis et note');
+  clic('suivant');clic('avant');ok($('note').value===note&&!$('intrus'),'Réouverture sûre');
+  clic('demander');ok(!$('texte').value.includes('intrus'),'Note privée non incorporée');
+  clic('fermer');
+  change('etat','notes');ok(choix.length===1&&actuel===id,'Seulement les notes');
+  clic('csv');ok(captures.at(-1).contenu.includes("'=1+2")&&captures.at(-1).contenu.includes('""z""'),'CSV protégé et guillemets');
+  clic('journal');clic('export');const exp=JSON.parse(captures.at(-1).contenu);
+  ok(!sales&&exp.notes[0].note===note,'Export JSON sans perte');
+  const lire=async(doc)=>{const file=new File([JSON.stringify(doc)],'suivi.json',{type:'application/json'});
+   await $('fichier').onchange({target:{files:[file],value:''}});};
+  notes.clear();await lire({...exp,lot:'autre'});
+  ok(!notes.size&&$('reponse').textContent.includes('lot'),'Lot incompatible refusé');
+  await lire({...exp,lot:undefined});ok(!notes.size,'Lot absent refusé');
+  await lire({...exp,lot:'28ac95c2e10f12fa0c684676ce12c06381e0e98eaafc44cbbf9e332c7a6d0151'});
+  ok(notes.get(id)?.note===note,'Restauration depuis la première édition identique sans UIC');
+  notes.clear();await lire({...exp,lot:'fcbfe64d1087c8b1e9e4c70cc00d92914b92e6947a9a19c53872e79411cdcb67'});
+  ok(notes.get(id)?.note===note,'Restauration de l’édition avec UIC');
+  notes.clear();
+  await lire({...exp,notes:[...exp.notes,...exp.notes]});ok(!notes.size,'Lignes dupliquées refusées');
+  await lire(exp);ok(notes.get(id)?.note===note&&$('note').value===note,'Restauration JSON complète');
+  clic('fermer');clic('aide');clic('versSources');
+  ok($('modalCorps').textContent.includes('90 h 18 min'),'Âge lu dans le lot');
+  clic('fermer');
+  const essais=items.map(e=>[conclusion(e).join(' '),cartes(e),references(e),complement(e),message(e)].join(' '));
+  ok(essais.every(s=>!/(undefined|NaN|\[object Object\])/.test(s)),'1 684 fiches rendues sans champ incohérent');
+  const deja=new Set();
+  for(const e of items){
+   if(deja.has(cat(e))) continue;deja.add(cat(e));ouvrir(e.id,false);
+   ok(document.documentElement.scrollWidth<=innerWidth,'Largeur : '+cat(e));
+  }
+  ok(erreurs.length===0,'Aucune exception de script');
+ }catch(e){echecs.push(e.toString()+' '+String(e.stack).slice(0,200));}
+ const txt=(echecs.length?'ECHEC':'OK')+' — '+reussites.length+' contrôles, '+echecs.length+' échecs. Largeur '+innerWidth+' px.\n'+echecs.concat(erreurs).join('\n');
+ document.body.innerHTML='<pre id="fin" style="white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;font:18px/1.4 sans-serif"></pre>';$('fin').textContent=txt;
+ document.title=txt.slice(0,6);sales=false;window.scrollTo(0,0);
+})();

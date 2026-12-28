@@ -1,0 +1,14 @@
+{
+  "source": "https://overpass-api.de/api/interpreter",
+  "requete": "[out:json][timeout:60];nwr[\"highway\"=\"elevator\"](48.20,1.50,49.20,3.20);out center;",
+  "attribution": "© les contributeurs d’OpenStreetMap, https://www.openstreetmap.org/copyright ; ODbL 1.0",
+  "licence": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "debut": "2026-12-28T11:17:19.861952+00:00",
+  "fin": "2026-12-28T11:17:20.303115+00:00",
+  "base": "2026-12-28T11:15:43Z",
+  "nombre": 1833,
+  "version": "Overpass API via overpass-rust v.0.3.7",
+  "taille_complete": 410603,
+  "sha256_avant_reduction": "bcfe75a8bffb1f41f62c0f56a789f2a2c25c89deb5fce3699ac83dcacc2a4f64",
+  "sha256_extrait": "93f7fc41ef8415ca662db685bc5f8d5e9271971b9fb29b482746404971807474"
+}

@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.csv -text whitespace=cr-at-eol
+*.ttf binary
+*.gz binary
+*.pdf binary
+*.png binary
+*.svg text eol=lf
+*.html text eol=lf

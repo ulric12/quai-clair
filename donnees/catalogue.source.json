@@ -1,0 +1,17 @@
+{
+  "url": "https://api.trainnomade.fr/donnees/v1/ascenseurs/index.json",
+  "debut": "2026-12-28T12:09:12.437573+00:00",
+  "source": "Train Nomade (SNCF)",
+  "licence": "ODbL 1.0",
+  "fin": "2026-12-28T12:09:12.539858+00:00",
+  "code": 200,
+  "url_finale": "https://api.trainnomade.fr/donnees/v1/ascenseurs/index.json",
+  "date_http": "Mon, 28 Dec 2026 12:09:12 GMT",
+  "modification": "Mon, 28 Dec 2026 02:46:11 GMT",
+  "etag": "W/\"04052c426b919e0197f9a4f880f8cdf1\"",
+  "cache_age": "39",
+  "encodage": "gzip",
+  "octets_recus": 1609,
+  "sha256": "8b736108ecef2e084613ebc5ec18687bb2508a022e4e07cad0c1ee66b48d1062",
+  "taille": 12538
+}

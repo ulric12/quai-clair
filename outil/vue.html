@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="color-scheme" content="light">
+<title>QuaiClair · Atelier de vérification des ascenseurs</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<a class="skip" href="#fiche">Aller à la fiche</a>
+<svg style="position:absolute;height:0;width:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="ic-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="ic-loupe" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></symbol>
+<symbol id="ic-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M9 5H5v14h14v-4"/></symbol>
+<symbol id="ic-print" viewBox="0 0 24 24"><path d="M6 17H3V8h18v9h-3M7 8V3h10v5M7 14h10v7H7zm10-3h1"/></symbol>
+<symbol id="ic-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+<symbol id="ic-doc" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM9 12h6m-6 4h4M14 3v5h5"/></symbol>
+<symbol id="ic-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></symbol>
+<symbol id="ic-box" viewBox="0 0 24 24"><path d="M3 5h18v4H3zm2 4v11h14V9M10 13h4"/></symbol>
+<symbol id="ic-x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+</defs></svg>
+<header class="bar"><div class="wrap barinner">
+<div class="brand">
+<a href="index.html" class="accueil" aria-label="Retour au dossier QuaiClair"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" aria-hidden="true" viewBox="0 0 48 48"><path d="M22 4C-1 4-1 39 22 39S45 4 22 4Z" fill="none" stroke="#fff" stroke-width="7"/><path d="M11 17H33M11 24H33" stroke="#fff" stroke-width="4"/><path d="M24 28L42 45" stroke="#fe572a" stroke-width="7"/></svg>
+QuaiClair</a><span class="division">Atelier de vérification</span></div>
+<nav aria-label="Outils">
+<button id="aide"><svg class="ic"><use href="#ic-info"/></svg>Mode d’emploi</button>
+<button id="journal"><svg class="ic"><use href="#ic-box"/></svg>Mon suivi <span id="badge">0</span></button>
+</nav>
+</div></header>
+<noscript><div class="wrap">La consultation du lot nécessite JavaScript, sans accès réseau. Une version en CSV est disponible avec le dossier complet.</div></noscript>
+<main class="wrap">
+<section class="intro" aria-labelledby="titre">
+<div><p class="eyebrow" id="date">Contrôle de données</p>
+<h1 id="titre">À quel ascenseur correspond ce point ?</h1>
+<p id="presentation">Comparez l’inventaire des gares et la carte avant d’y associer un état de fonctionnement.</p></div>
+<div class="horsligne"><span class="repere" aria-hidden="true"></span><b>Extrait daté</b><span>Pas d’information en direct</span></div>
+</section>
+<div id="filtres" role="group" aria-label="Sélectionner un ensemble de fiches"></div>
+<div class="atelier">
+<aside id="dossiers" aria-label="Recherche et liste des fiches">
+<div class="controls">
+<div class="champ"><svg class="ic" aria-hidden="true"><use href="#ic-loupe"/></svg><label class="sr" for="recherche">Chercher dans toutes les fiches par gare, numéro ou identifiant</label>
+<input id="recherche" type="search" placeholder="Gare, numéro ou identifiant…" autocomplete="off"></div>
+<div class="row"><label class="sr" for="raison">Filtrer par motif</label><select id="raison"></select><label class="sr" for="etat">Filtrer par statut de la relecture</label><select id="etat"></select></div>
+<div class="row bilan"><span id="total" role="status"></span><button class="link" id="csv" title="Exporter toutes les fiches filtrées"><svg class="ic" aria-hidden="true"><use href="#ic-save"/></svg>CSV filtré</button></div>
+</div>
+<div id="liste"></div>
+<div id="pagination"></div>
+</aside>
+<article id="fiche" tabindex="-1" aria-label="Fiche de vérification"></article>
+</div>
+<section class="legende"><b>Ces contrôles portent sur les fichiers.</b> Un point à vérifier n’est pas un ascenseur en panne. Un numéro concordant ne garantit pas un chemin accessible. Aucune modification n’est transmise aux fournisseurs.</section>
+</main>
+<footer class="wrap footer">
+<div>QuaiClair · analyse indépendante <span id="version">v__VERSION_QC__</span></div>
+<div>SNCF Gares &amp; Connexions<span id="osmCredit"> · <a target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/copyright">© les contributeurs d’OpenStreetMap</a></span> · <a target="_blank" rel="noopener noreferrer" href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a></div>
+<button class="link" id="sources">Sources et méthode</button>
+</footer>
+<dialog id="dialog" aria-labelledby="modalTitre">
+<header><h2 id="modalTitre">Informations</h2><button class="square" id="fermer" aria-label="Fermer"><svg class="ic"><use href="#ic-x"/></svg></button></header>
+<div id="modalCorps"></div>
+</dialog>
+<div id="statut" role="status" aria-live="polite"></div>
+<script id="lot" type="application/json">__LOT__</script>
+<script>__SCRIPT__</script>
+<!-- Barlow, Copyright The Barlow Project Authors · SIL OFL 1.1
+Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+-->
+</body></html>

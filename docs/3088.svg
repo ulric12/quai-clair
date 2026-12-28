@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 532">
+<defs>
+ <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" stroke="#7993fa" fill="none" opacity=".29"/></pattern>
+ <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V6" stroke="#193bb8" stroke-width="2"/></pattern>
+ <pattern id="glass" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0M-4 4L4-4M4 12L12 4" stroke="#f8f6e8" stroke-width="1" opacity=".52"/></pattern>
+ <pattern id="edge" width="13" height="9" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2" fill="#f8f6e8"/></pattern>
+ <pattern id="steps" width="8" height="12" patternUnits="userSpaceOnUse"><path d="M1 0V6" fill="none" stroke="#a8bcff" stroke-width="1.5"/></pattern>
+ <g id="cross" fill="none" stroke="#f8f6e8" stroke-width="1.45"><circle r="5"/><path d="M-11 0H11M0 11V-11"/></g>
+ <g id="wheel" stroke="#10254e" fill="#faf6e9" stroke-width="2"><circle cx="0" cy="0" r="26"/><circle r="21" fill="#bacbff"/><circle r="7"/><path d="M-21 0H-7M21 0H7M0-21V-7M0 21V7"/></g>
+ <g id="door"><path d="M0 0H72V187H0Z" fill="#c6d6ff"/><path fill="#183bbb" d="M10 15H61V134H10Z"/><path fill="url(#glass)" d="M10 15H61V134H10Z"/><path d="M10 67L61 16V35L10 86ZM10 92L61 41V46L10 97Z" fill="#f9f6ec" stroke="none"/><path d="M8 175H64M8 179H64" stroke-width="1"/></g>
+</defs>
+<path fill="#193bb8" d="M0 0H640V532H0Z"/>
+<path fill="url(#grid)" d="M0 0H640V532H0Z"/>
+<g fill="none" stroke="#a4bdff" stroke-width="1">
+ <path d="M0 331L640 539M0 436L640 99M0 481L640 144M0 286L640 494M0 77L640 285M0 50L640 258M0 221L470-26M0 433L340 544M640 314L200 546"/>
+ <path stroke-dasharray="6 4" d="M385 0V532M155 0V532M514 0V532M284 0V532M0 128H640M0 453H640M0 203H640M0 61H640"/>
+ <path d="M389 186L514 120M386 181L392 191M511 115L517 125M124 118V369M117 118H132M117 369H132M530 134V385M522 134H538M522 385H538"/>
+</g>
+<path fill="#10254e" d="M0 368L498 532H640V461L516 383L385 453L155 378L0 331Z" opacity=".88"/>
+<g transform="matrix(1 .326 0 1 0 342)">
+ <path d="M0 0H600V27H0Z" fill="#ff592c"/><path d="M0 4H600V23H0Z" fill="url(#edge)"/><path d="M0 33H600M0 38H600M0 52H600M0 61H600M0 86H600" fill="none" stroke="#f8f6e8" stroke-width="1.5"/>
+ <path fill="url(#steps)" d="M0 66H600V82H0Z"/>
+</g>
+<g stroke="#10254e" stroke-linejoin="round" stroke-width="2">
+ <path d="M139 377L146 371L387 450L516 381L531 387V398L386 474L139 392Z" fill="#c4d5ff"/>
+ <path d="M139 377L386 458L531 387L518 381L385 451L146 371Z" fill="#fffbed"/><path d="M386 458V474" fill="none"/>
+ <g transform="matrix(1 -.527 0 1 385 203)">
+  <path d="M0 0H129V250H0Z" fill="#97aff6"/>
+  <path d="M10 11H120V237H10Z" fill="#10254e"/>
+  <path d="M16 17H115V232H16Z" fill="url(#glass)"/>
+  <path d="M28 0V239M97 0V239" stroke="#c6d6ff" stroke-width="5"/>
+  <path d="M63 0V234M69 0V234" stroke="#ff592c" stroke-width="3"/>
+  <path d="M51 92H81V174H51Z" fill="#ff592c"/>
+  <path d="M56 100H76M56 110H76M56 120H76M56 130H76M56 140H76M56 150H76M56 160H76" stroke-width="2"/>
+  <path d="M6 57H124V64H6ZM6 185H124V192H6Z" fill="#edf0ff"/>
+  <path d="M0 3H129M0 244H129" stroke-width="1"/>
+ </g>
+ <g transform="matrix(1 .326 0 1 155 128)">
+  <path d="M0 0H230V250H0Z" fill="#fbf8eb"/>
+  <path d="M0 0H230V13H0ZM0 240H230V250H0Z" fill="url(#hatch)"/>
+  <path d="M28 46H192V250H28Z" fill="#10254e"/>
+  <use href="#door" x="35" y="56"/><use href="#door" x="109" y="56"/>
+  <path d="M35 55H181M35 245H181" stroke="#f9f5e8"/>
+  <path d="M194 112H218V162H194Z" fill="#183bbb"/>
+  <path d="M206 116L200 127H212ZM206 157L212 146H200Z" fill="#fffbed" stroke="none"/>
+  <circle cx="206" cy="136" r="5" fill="#ff592c"/>
+  <path fill="#10254e" d="M74 20H145V39H74Z"/><path d="M94 23L87 35H101Z" stroke="none" fill="#ff592c"/><path d="M126 35L119 23H133Z" stroke="none" fill="#fbf8eb"/>
+  <path d="M0 100H28M0 193H28M192 100H230M192 193H230M12 17V237M222 17V237" fill="none" stroke-width="1"/>
+ </g>
+ <path d="M155 128L284 60L514 135L385 203Z" fill="#c6d6ff"/>
+ <path d="M168 127L285 66L500 136L384 197Z" fill="url(#hatch)"/>
+ <path d="M218 126L297 84L448 133L370 174Z" fill="#10254e"/>
+ <g transform="matrix(1 .326 0 1 274 82)">
+  <path d="M-1 0H96V61H-1Z" fill="#183bbb"/>
+  <use href="#wheel" x="24" y="10"/><use href="#wheel" x="75" y="10"/>
+  <path d="M-2 51V10A26 26 0 0 1 24-16H75A26 26 0 0 1 101 10V60" fill="none" stroke-width="4" stroke="#ff592c"/>
+  <path d="M12 42H87V59H12Z" fill="#f8f5e8"/>
+ </g>
+ <path d="M147 121L385 202L522 130L522 140L385 212L147 133Z" fill="#fbf8ec"/>
+ <path d="M147 121L280 51L522 130L385 202ZM176 119L383 186L493 131L282 63Z" fill="#fffbed" fill-rule="evenodd"/>
+ <path d="M176 119L383 186L493 131L282 63Z" stroke-width="1.7" fill="#163db8" fill-opacity=".08"/>
+ <path d="M385 202V212" fill="none"/>
+</g>
+<g stroke="#fffbed" fill="none" stroke-width="1.7"><path d="M104 93V65H198L218 82M73 292H38V207H91M516 237H591V81M514 310H592V356M293 432V483H247" stroke-dasharray="3 4"/>
+ <path d="M20 40V20H40M600 20H620V40M620 492V512H600M40 512H20V492"/>
+</g>
+<use href="#cross" x="218" y="82"/><use href="#cross" x="516" y="237"/><use href="#cross" x="514" y="310"/><use href="#cross" x="293" y="432"/>
+<g transform="translate(48 249)">
+ <path d="M158 22H196L218 65" fill="none" stroke="#ff592c" stroke-width="3"/><circle cx="218" cy="65" r="6" fill="#ff592c" stroke="#10254e" stroke-width="2"/>
+ <rect width="161" height="66" x="4" y="5" fill="#10254e"/>
+ <rect width="161" height="66" fill="#ff592c" stroke="#10254e" stroke-width="2"/>
+ <g fill="none" stroke="#10254e" stroke-width="7" stroke-linejoin="round">
+ <path d="M17 20Q17 12 28 12Q40 12 40 22Q40 32 28 32H25H28Q41 32 41 43Q41 54 28 54Q16 54 16 45"/>
+ <rect x="53" y="12" width="23" height="42" rx="11"/>
+ <path id="eight" d="M99 32C83 32 83 12 99 12C115 12 115 32 99 32C81 32 81 54 99 54C117 54 117 32 99 32Z"/><use href="#eight" x="35"/>
+ </g>
+</g>
+<g fill="#f8f6e8" font-family="Consolas,monospace" font-size="12" letter-spacing="2"><text x="46" y="43">Q/C — 01</text><text x="550" y="66">A—A</text><text x="47" y="501">B059D023</text><text x="554" y="500">02</text></g>
+<g fill="#fbf7eb"><path d="M553 386V365H546L557 352L568 365H561V386ZM593 353V374H600L589 387L578 374H585V353Z"/></g>
+</svg>

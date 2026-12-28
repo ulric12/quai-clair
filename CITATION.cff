@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+type: software
+message: "Pour citer les outils de contrôle, indiquer cette version. Le rapport et les données ont leurs propres attributions."
+title: "QuaiClair : contrôle des inventaires d’équipements en gare"
+authors:
+  - name: "QuaiClair"
+version: "1.0.0"
+date-released: 2026-12-28
+repository-code: "https://github.com/ulric12/quai-clair"
+url: "https://ulric12.github.io/quai-clair/"
+license: MIT
+abstract: "Comparateur local d’identifiants et atelier de vérification des équipements en gare. Le code est sous licence MIT ; voir NOTICE.md pour les autres composants."
+keywords:
+  - railway
+  - inventory
+  - data quality
+  - accessibility
+  - NeTEx
+  - SIRI-FM

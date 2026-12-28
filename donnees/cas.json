@@ -1,0 +1,42 @@
+{
+  "d1": {
+    "sha256": "aaafade5809684f96d92a966deffc11fa2cbd5dae17f803e5815ac799ea91715",
+    "url": "https://transport-data-gouv-fr-resource-history-prod.cellar-c2.services.clever-cloud.com/83655/83655.20261227.121133.161608.json",
+    "titre": "SNCF · JSON du 27/12 à 12 h 11 UTC"
+  },
+  "d2": {
+    "sha256": "afbd4ba18ff9c69d3b655afd082f2bb7db8f21efe3920160bc8ed216a5b6b368",
+    "url": "https://api.trainnomade.fr/donnees/v1/ascenseurs/2026-12-27.csv",
+    "titre": "Train Nomade · CSV du 27/12"
+  },
+  "j1": {
+    "sha256": "c007147578e12f484f1da37f9b4c96edd3d9497f7be0caf22258f828becd26a8",
+    "url": "https://transport-data-gouv-fr-resource-history-prod.cellar-c2.services.clever-cloud.com/83654/83654.20260615.001258.193291.csv",
+    "titre": "SNCF · 15/06 à 00 h 12 UTC"
+  },
+  "j2": {
+    "sha256": "292e2844959a77b61e64768834637628026eae934ab6bec5723a70901760cdb4",
+    "url": "https://transport-data-gouv-fr-resource-history-prod.cellar-c2.services.clever-cloud.com/83654/83654.20260615.061254.493308.csv",
+    "titre": "SNCF · 15/06 à 06 h 12 UTC"
+  },
+  "a1": {
+    "sha256": "db4a5156d66704625d939f585491a8fec8893781d6c5f695423bf2b6e14c03f5",
+    "url": "https://transport-data-gouv-fr-resource-history-prod.cellar-c2.services.clever-cloud.com/83654/83654.20260807.061443.668516.csv",
+    "titre": "SNCF · 07/08 à 06 h 14 UTC"
+  },
+  "a2": {
+    "sha256": "3d4e280466d463145330c93bd9f426d9306dbfaaef594c7e1528de5c0b11b20e",
+    "url": "https://transport-data-gouv-fr-resource-history-prod.cellar-c2.services.clever-cloud.com/83654/83654.20260807.121425.378921.csv",
+    "titre": "SNCF · 07/08 à 12 h 14 UTC"
+  },
+  "a3": {
+    "sha256": "1779f39b87369cd43d5b938cb6a3286014731043a577bf2be04d270c1b159611",
+    "url": "https://transport-data-gouv-fr-resource-history-prod.cellar-c2.services.clever-cloud.com/83654/83654.20260807.181511.858934.csv",
+    "titre": "SNCF · 07/08 à 18 h 15 UTC"
+  },
+  "a2json": {
+    "sha256": "b934653d0ae5b37c496eed415cbac87fa3f2ce63ff52d2d7c4e916e7c8056648",
+    "url": "https://transport-data-gouv-fr-resource-history-prod.cellar-c2.services.clever-cloud.com/83655/83655.20260807.121517.065826.json",
+    "titre": "SNCF · 7 août, JSON de mi-journée (contrôle)"
+  }
+}

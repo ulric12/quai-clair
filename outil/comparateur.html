@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="color-scheme" content="light">
+<title>QuaiClair · Comparer deux inventaires</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<a href="#rapport" class="skip">Aller au résultat</a>
+<header><div class="wrap bar">
+<div class="brand">
+<a href="index.html" class="accueil" aria-label="Retour au dossier QuaiClair"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" aria-hidden="true" viewBox="0 0 48 48"><path d="M22 4C-1 4-1 39 22 39S45 4 22 4Z" fill="none" stroke="#fff" stroke-width="7"/><path d="M11 17H33M11 24H33" stroke="#fff" stroke-width="4"/><path d="M24 28L42 45" stroke="#fe572a" stroke-width="7"/></svg>
+QuaiClair</a><span>Contrôle de reprise</span></div>
+<span class="offline">Traitement local · sans envoi</span>
+</div></header>
+<main class="wrap">
+<section aria-labelledby="titre">
+<p class="caps intro">Qualité des données · Équipements en gare</p>
+<h1 id="titre">Quels équipements manquent à l’appel ?</h1>
+<p class="lead">Comparez les identifiants uniques (UUID) de deux fichiers avant de changer de source. Ce test ne compare pas les états de fonctionnement entre fichiers.</p>
+<div class="files">
+__COTES__
+</div>
+<div class="buttons">
+<details id="aide"><summary>Formats et règles de comparaison</summary>
+<div>
+<p><strong>CSV ou TSV en UTF-8</strong> avec en-tête, séparateur point-virgule, virgule ou tabulation ; <strong>JSON</strong> sous forme de tableau complet ; <strong>XML</strong> SIRI-FM et NeTEx SNCF Gares &amp; Connexions, profils observés en décembre 2026. Fichiers quotidiens Train Nomade CSV et JSON reconnus. Fichiers .gz possibles dans un navigateur récent. Limites : 36 Mio par fichier décompressé et 200 000 enregistrements.</p>
+<p><strong>Clé :</strong> UUID d’équipement (36 caractères, avec tirets) ou référence complète <code>SNCF-GC:LiftEquipment:…:LOC</code>. Pour un tableau, noms de colonne reconnus : <code>id_equipement</code>, <code>equipement_id</code>, <code>uuid</code>, <code>id</code>, <code>FacilityRef</code>, <code>reference_siri</code>. Si plusieurs sont présentes, indiquez celle à utiliser. Pas de rapprochement par nom, numéro local, géographie ou code de gare.</p>
+<p><strong>Champs facultatifs :</strong> type (<code>type</code> ou <code>genre</code>) et UUID de gare (<code>id_gare</code>, <code>gareid</code> ou <code>gare_uuid</code>). Comparaison seulement si renseignés des deux côtés. Les codes UIC ne sont pas des UUID. Types acceptés : ascenseur, escalier_mecanique, trottoir_roulant ou noms XML correspondants. <code>autre</code> et vide restent non comparables.</p>
+<p><strong>Historique :</strong> chaque UUID est compté une seule fois même s’il apparaît dans plusieurs événements, y compris une sortie. Cochez l’option seulement pour un tableau d’événements. Un instantané qui contient des doublons est refusé. Deux identifiants de gare ou deux types incompatibles pour le même UUID bloquent le calcul dans un même historique.</p>
+<p><strong>Export horaire SNCF :</strong> les colonnes d’origine permettent de distinguer la mention <code>HORS_GARE</code> d’une gare identifiée. Une répétition d’UUID fait rejeter l’instantané, même en mode historique ; les états OK et KO opposés au sein de ce même fichier sont alors comptés. Aucune valeur n’est retenue pour ces appareils.</p>
+<p><strong>Limites :</strong> une page partielle, un changement d’heure ou de périmètre, un retrait délibéré ou un remplacement d’identifiant peuvent expliquer une différence. Utilisez des fichiers complets sur la même période. Pour isoler les changements de clé, comparez deux instantanés plutôt que deux journaux.</p>
+</div></details>
+<div class="reset"><button id="vider">Effacer</button><button id="demo">Revoir l’exemple</button></div>
+</div>
+<details id="essais"><summary>Essayer avec de vrais fichiers, sans les télécharger</summary>
+<p>Chaque bouton remplace votre sélection et relit deux archives publiques intégrées. Les heures sont en UTC. Les résultats décrivent les fichiers de 2026, jamais un trajet en direct.</p>
+<div class="rejouer">
+<button id="cas-dec">27 déc. · Inventaire repris</button>
+<button id="cas-juin">15 juin · Mêmes effectifs</button>
+<button id="cas-midi">7 août · Matin et midi</button>
+<button id="cas-soir">7 août · Matin et soir</button>
+</div>
+<p id="origineCas" hidden></p>
+</details>
+</section>
+<noscript>Ce fichier utilise JavaScript localement. Activez-le ou utilisez le script Python fourni.</noscript>
+<section id="rapport" tabindex="-1" aria-labelledby="titreResultat">
+<div id="message" aria-live="polite" role="status">Lecture de l’exemple…</div>
+<div id="erreur" role="alert" hidden></div>
+<div id="resultats" hidden>
+<div class="entete"><h2 id="titreResultat"></h2><span id="mode"></span></div>
+<div class="mesures" id="chiffres"></div>
+<p class="pratique" id="action"></p>
+<p class="contexte" id="contexte"></p>
+<p id="noms"></p>
+<details id="trace"><summary>Fichiers, empreintes et contrôles possibles</summary><div id="traces"></div></details>
+<div class="outils"><h3 id="titreListe">Identifiants à vérifier</h3>
+<div class="reset"><button id="download" class="primary">Écarts CSV</button><button id="json">Bilan JSON</button><button id="imprimer">Imprimer</button></div></div>
+<div id="filtres"><label>Rechercher<input id="recherche" type="search" placeholder="UUID, libellé, gare…" autocomplete="off"></label>
+<label>Afficher<select id="type"><option value="">Tous les écarts</option><option value="absent_b">Absents de B</option><option value="seulement_b">Nouveaux dans B</option><option value="type_different">Type différent</option><option value="gare_differente">Gare différente</option><option value="rattachement_modifie">Avec ou sans gare</option></select></label></div>
+<p id="nb" role="status"></p><div id="liste"></div>
+<div class="navigation" id="pager"><button id="prev">Précédents</button><button id="next">Suivants</button></div>
+<aside id="sources"><strong>Rejouer l’exemple du 27 décembre 2026.</strong> Ouvrez « Essayer avec de vrais fichiers » et choisissez le 27 décembre pour refaire le calcul hors ligne. Les originaux sont <a href="__SOURCE_A__">l’export SNCF de 12 h 11 UTC</a> et <a href="__SOURCE_B__">le CSV quotidien Train Nomade</a>. Les cinq identifiants sont aussi absents du <a href="__NETEX__">NeTEx archivé le 28</a>. On retrouve exactement les cinq absences dans les 35 fichiers quotidiens proposés entre le 22 novembre et le 27 décembre. La <a href="https://trainnomade.fr/donnees/ascenseurs-gares/">règle publiée par Train Nomade, rubrique « Limites »</a>, explique ces cinq exclusions. Voir le <a href="index.html#registre">contrôle par jour</a>. Aucune conclusion sur l’état physique des appareils.</aside>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><strong>QuaiClair · analyse indépendante</strong><p>Aucun téléversement. Les fichiers restent dans cet onglet. Seuls les liens de documentation ouvrent des pages externes.</p>
+<p>Exemple : <a href="https://ressources.data.sncf.com/explore/dataset/etat-fonctionnement-elevatique-gare/">SNCF Gares &amp; Connexions</a> via le <a href="https://transport.data.gouv.fr/datasets/1358/resources_history_csv">Point d’accès national</a> · Ascenseurs des gares : <a href="https://trainnomade.fr/donnees/ascenseurs-gares/">Train Nomade</a>, d’après l’état de fonctionnement des équipements publié par la SNCF · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>.</p></div></footer>
+<script id="exemple" type="application/json">__EXEMPLE__</script>
+<script id="archives" type="application/json">__ARCHIVES__</script>
+<script>__PRESENCE__</script>
+<script>__CONTROLE__</script>
+<!-- Barlow, Copyright The Barlow Project Authors · SIL OFL 1.1
+Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+-->
+</body></html>
